@@ -19,25 +19,19 @@ callee_func:
 | Content | Base address |
 |:-------:|:------------:|
 | previous frames...
-| other arguments...
-| argument 2
-| argument 1
-| argument 0 | ← `%ebp + 8`
+| other arguments...<br />argument 2<br />argument 1<br />argument 0 | ← `%ebp + 8`
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
-| local variable 0
-| local variable 1
-| other local variables...
-| local variable n | ← `%esp`
+| local variable 0<br />local variable 1<br />other local variables...<br />local variable n | ← `%esp`
 
-## Simplified version.
+Simplified version:
 
 | Content | Base address |
 |:-------:|:----:|
 | arguments | ← `%ebp + 8`
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
-| other local variables... | ← `%esp`
+| local variables... | ← `%esp`
 
 ## Caller pushes arguments.
 
@@ -47,9 +41,7 @@ callee_func:
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
 | local variables... | (`%esp` previously pointed here)
-| **argument n**
-| **...**
-| **argument 0** | **← `%esp`**
+| **argument n**<br />**...**<br />**argument 0** | **← `%esp`**
 
 ## Caller uses `call` inst.
 
@@ -59,9 +51,7 @@ callee_func:
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
 | local variables...
-| argument n
-| ...
-| argument 0 | ← `%esp + 4` (`%esp` previously pointed here)
+| argument n<br />...<br />argument 0 | ← `%esp + 4` (`%esp` previously pointed here)
 | **saved `%eip`** | **← `%esp`**
 
 ## Callee saves `%ebp`.
@@ -72,9 +62,7 @@ callee_func:
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
 | local variables...
-| argument n
-| ...
-| argument 0 | ← `%esp + 8`
+| argument n<br />...<br />argument 0 | ← `%esp + 8`
 | saved `%eip` | ← `%esp + 4` (`%esp` previously pointed here)
 | **saved `%ebp`** | **← `%esp`**
 
@@ -86,9 +74,7 @@ callee_func:
 | saved `%eip`
 | saved `%ebp` | (`%ebp` previously pointed here)
 | local variables...
-| argument n
-| ...
-| argument 0 | ← `%ebp + 8`
+| argument n<br />...<br />argument 0 | ← `%ebp + 8`
 | saved `%eip` | ← `%ebp + 4`
 | **saved `%ebp`** | **← `%esp`, `%ebp`**
 
@@ -100,9 +86,7 @@ callee_func:
 | saved `%eip`
 | saved `%ebp`
 | local variables...
-| argument n
-| ...
-| argument 0 | ← `%ebp + 8`
+| argument n<br />...<br />argument 0 | ← `%ebp + 8`
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp` (`%esp` previously pointed here)
 | **local variables...** | **← `%esp`**
@@ -122,9 +106,7 @@ popl %ebp
 | saved `%eip` | **← `%ebp + 4`**
 | saved `%ebp` | **← `%ebp`**
 | local variables...
-| argument n
-| ...
-| argument 0 | ← `%esp + 4`
+| argument n<br />...<br />argument 0 | ← `%esp + 4`
 | **saved `%eip`** | **← `%esp`** (`%ebp` previously pointed here)
 | (Junk) | (`%esp` previously pointed here)
 
@@ -136,9 +118,7 @@ popl %ebp
 | saved `%eip` | ← `%ebp + 4`
 | saved `%ebp` | ← `%ebp`
 | local variables...
-| argument n
-| ...
-| argument 0 | **← `%esp`**
+| argument n<br />...<br />argument 0 | **← `%esp`**
 | (Junk) | (`%esp` previously pointed here)
 
 ## Caller cleans up arguments.
