@@ -29,7 +29,7 @@ struct some_struct {
     int a;
     int b;
 } inst1, inst2;
-int a = &inst1.a - &inst1.b;
+int a = &inst1.a - &inst1.b; // This means we need to be able to do some address calculation in compile-time.
 ```
 
 ## Arithmetic constants
