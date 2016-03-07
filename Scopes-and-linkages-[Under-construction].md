@@ -52,3 +52,15 @@ int main() {
     return foo(0);
 }
 ```
+
+```C
+int bar() {
+    int foo(float arg);
+    return foo(3.0);
+}
+
+int main() {
+    int foo(int arg); // error: conflicting types for ‘foo’
+    return foo(0);
+}
+```
