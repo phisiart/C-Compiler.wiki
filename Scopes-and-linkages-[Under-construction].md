@@ -15,7 +15,7 @@ extern = file scope
 #### Func decl inside block
 ```C
 int main() {
-    int foo(int arg); // No assembly created.
+    int foo(int arg); // no assembly created
     return foo(0);
 }
 ```
@@ -24,6 +24,31 @@ int main() {
 int main() {
     int foo(int arg);
     int foo(float arg); // error: conflicting types for ‘foo’
+    return foo(0);
+}
+```
+
+```C
+int main() {
+    int foo(int arg);
+    int foo(int arg); // okay
+    return foo(0);
+}
+```
+
+```C
+int main() {
+    extern int foo(int arg); // no extra assembly created
+    return foo(0);
+}
+```
+
+```C
+int main() {
+    int foo(int arg);
+    {
+        int foo(float arg); // error: conflicting types for ‘foo’
+    }
     return foo(0);
 }
 ```
