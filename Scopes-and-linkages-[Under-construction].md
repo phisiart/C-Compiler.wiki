@@ -64,3 +64,5 @@ int main() {
     return foo(0);
 }
 ```
+
+#### Func decl outside block
