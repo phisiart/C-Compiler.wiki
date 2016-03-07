@@ -10,7 +10,7 @@ integral constant
 ```
 
 ## Example
-```
+```C
 // global
 int a;
 long b = (long)&a;
@@ -21,7 +21,7 @@ long b = (long)&a;
 
 
 ## Example
-```
+```C
 // global
 struct some_struct {
     int a;
@@ -47,7 +47,7 @@ arith-const
 ```
 
 ## Example
-```
+```C
 // global
 int a = 3;
 int b = a;
@@ -69,7 +69,7 @@ addr-const
 
 ## Example
 
-```
+```C
 // global
 int a[10];
 int *b = &a[1];
